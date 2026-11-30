@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Cycle'Up</title>
+  <meta name="description" content="Écrire à l'équipe Cycle'Up, l'appeler le mardi soir ou la retrouver à bord de la Rosalie.">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</head>
+<body data-page="contact">
+
+<main id="contenu">
+  <header class="conteneur entete-page">
+    <span class="tag">on vous répond sous 48 h</span>
+    <h1>Contact</h1>
+    <p>Une question, une étape à proposer, une erreur sur le site ? Écrivez-nous ou appelez le mardi de 18 h à 20 h au +33 5 00 40 20 40.</p>
+  </header>
+  <section class="conteneur carte-grille" aria-label="Formulaire de contact">
+    <form class="carte" data-contact novalidate>
+      <div class="champ"><label for="c-sujet">Sujet</label><select id="c-sujet"><option>Une question</option><option>Proposer une étape à la Rosalie</option><option>Signaler un problème sur le site</option><option>Presse et partenaires</option></select></div>
+      <div class="champ"><label for="c-msg">Votre message (obligatoire)</label><textarea id="c-msg" maxlength="1000"></textarea></div>
+      <div class="champ"><label for="c-mail">Votre e-mail pour la réponse (facultatif)</label><span class="aide">Supprimé une fois la réponse envoyée.</span><input id="c-mail" type="email" autocomplete="email"></div>
+      <button class="bouton" type="submit">Envoyer</button>
+    </form>
+    <div class="carte confirmation" data-merci tabindex="-1" hidden><h2>Message envoyé</h2><p>Merci ! L'équipe vous répond sous 48 h, ou le mardi soir au téléphone.</p><a class="bouton bouton--secondaire" href="index.html">Retour à l'accueil</a></div>
+    <aside class="carte">
+      <h2 style="font-size:1.6rem">Autres moyens</h2>
+      <ul>
+        <li><strong>Téléphone :</strong> <a href="tel:+33500402040">+33 5 00 40 20 40</a>, le mardi de 18 h à 20 h</li>
+        <li><strong>À bord :</strong> <a href="ou-est-la-rosalie.html">aux étapes de la Rosalie</a></li>
+        <li><strong>Courrier :</strong> IUT de Tarbes, 1 rue Lautréamont, 65016 Tarbes Cedex</li>
+      </ul>
+    </aside>
+  </section>
+</main>
+<script src="js/demo.js" defer></script>
+</body>
+</html>

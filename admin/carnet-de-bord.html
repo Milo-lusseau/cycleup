@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Carnet de bord · Espace équipe Cycle'Up</title>
+  <link rel="icon" href="../img/logo-cycleup.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/donnees.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-admin="carnet">
+<main>
+  <div class="adm-titre"><div><h1>Carnet de bord</h1><p>Glissez une carte d'une colonne à l'autre, ou utilisez son menu. La page « Résultats » du site est mise à jour aussitôt.</p></div></div>
+  <div class="adm-kanban" data-kanban aria-live="polite"></div>
+  <form class="bloc ligne-form" data-ajout novalidate style="margin-top:24px">
+    <label>Décision<input id="d-titre" required></label>
+    <label>Détail<input id="d-detail"></label>
+    <label>Colonne<select id="d-statut"><option value="promis">Promis</option><option value="test">En test</option><option value="fait">Fait</option><option value="discuter">À discuter</option></select></label>
+    <label>Échéance<input id="d-echeance" placeholder="mars 2027"></label>
+    <label>Née de<input id="d-source" placeholder="214 soutiens"></label>
+    <button class="btn btn--ok" type="submit">Ajouter</button>
+  </form>
+</main>
+<script src="../js/demo.js" defer></script>
+</body>
+</html>

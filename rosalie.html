@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Rosalie habillée · Cycle'Up</title>
+  <meta name="description" content="Faites tourner la Rosalie de Cycle'Up, ouvrez ses éléments un par un et proposez vos idées pour l’améliorer.">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/rosalie.js" defer></script>
+  <script src="js/atelier.js" defer></script>
+  <script src="js/lib/three.min.js" defer></script>
+  <script src="js/lib/gltf.min.js" defer></script>
+  <script src="js/rosalie3d-modele.js" defer></script>
+  <script src="js/rosalie3d.js" defer></script>
+  <script src="js/vitrine.js" defer></script>
+  <script src="js/garage3d.js" defer></script>
+</head>
+<body data-page="rosalie">
+
+<main id="contenu">
+  <section class="vitrine" data-vitrine="grand"></section>
+
+  <header class="conteneur entete-page" id="garage">
+    <span class="tag">le garage · 3 roues, 4 places, 9 secrets</span>
+    <h2 style="font-size:clamp(2.2rem,4.6vw,3.8rem)">Faites-en le tour</h2>
+    <p>Un seul habillage, pensé et réalisé par l'équipe : chaque élément de la Rosalie sert à quelque chose. Faites-la tourner et trouvez-les tous.</p>
+  </header>
+
+  <section class="conteneur garage" aria-label="La Rosalie interactive">
+    <div class="carte garage__colonne" style="display:grid;gap:26px">
+      <div>
+        <h3>L'habillage officiel</h3>
+        <p>Un toit à carreaux jaunes et blancs, un châssis bordeaux, des sièges jaune paille et un fanion jaune : on la repère de loin, même en passant à vélo. Les textes reprennent la charte du site.</p>
+        <ul class="nuancier" aria-label="Couleurs de l'habillage">
+          <li><span style="background:#7C1E14"></span>Bordeaux châssis</li>
+          <li><span style="background:repeating-conic-gradient(#F2C51C 0 25%, #F7F3EE 0 50%) 0 0 / 12px 12px"></span>Toit vichy</li>
+          <li><span style="background:#EBD27A"></span>Jaune sièges</li>
+          <li><span style="background:#E7E3DB"></span>Gris panneaux</li>
+          <li><span style="background:#E9CF2C"></span>Jaune fanion</li>
+          <li><span style="background:#1F4D3A"></span>Vert sapin des textes</li>
+        </ul>
+        <p style="margin:14px 0 0"><a href="#titre-vitrine">Voir le rendu 3D ↑</a></p>
+      </div>
+      <div>
+        <h3>Carnet d'inspection</h3>
+        <p class="inspection__etat" data-inspection-texte aria-live="polite"></p>
+        <div class="jauge" role="presentation"><span data-inspection-jauge style="width:0"></span></div>
+        <ul class="inspection" data-inspection></ul>
+        <p class="note">5 éléments découverts = un tampon dans votre <a href="carnet.html">carnet de route</a>.</p>
+      </div>
+      <div>
+        <h3>L'emporter</h3>
+        <p class="note">Une carte postale de la Rosalie, avec votre score d'inspection.</p>
+        <button class="bouton bouton--secondaire" type="button" data-carte-postale>Télécharger ma carte postale</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="bascule-scene" role="tablist" aria-label="Choisir la Rosalie" data-bascule-scene hidden>
+        <button type="button" role="tab" data-scene-mode="3d" aria-selected="true"><span aria-hidden="true">◈</span> La Rosalie en 3D</button>
+        <button type="button" role="tab" data-scene-mode="dessin" aria-selected="false"><span aria-hidden="true">✎</span> L'habillage dessiné</button>
+      </div>
+      <div class="atelier__barre">
+        <button class="bouton atelier__bouton" type="button" data-mode-idee aria-pressed="false"><span aria-hidden="true">💡</span> Proposer une amélioration</button>
+        <p class="note">Une idée pour le toit, les sièges, les roues… ? Touchez l'endroit concerné.</p>
+      </div>
+      <p class="atelier__bandeau" data-bandeau-idee hidden><strong>Mode idée :</strong> touchez la partie de la Rosalie à améliorer. Vous pouvez tourner la Rosalie avant. <kbd>Échap</kbd> pour annuler.</p>
+      <div class="scene3d" data-scene3d hidden>
+        <div class="r3d r3d--garage" data-r3d tabindex="0" aria-label="La Rosalie en 3D. Glissez pour la faire tourner, flèches du clavier pour tourner, plus et moins pour zoomer."><p class="r3d__chargement">Chargement de la Rosalie 3D…</p></div>
+        <div class="scene3d__epingles" data-epingles3d></div>
+        <p class="scene3d__survol" data-survol3d hidden></p>
+        <p class="compteur compteur-scene"><span class="compteur__chiffre" data-compteur style="font-size:1.4rem">003 412</span><span class="compteur__legende">km au compteur</span></p>
+        <div class="scene3d__outils" role="toolbar" aria-label="Outils de la vue 3D">
+          <div class="scene3d__seg" role="group" aria-label="Rendu">
+            <button type="button" data-rendu3d="studio" aria-pressed="true">Maquette</button>
+            <button type="button" data-rendu3d="plan" aria-pressed="false">Plan technique</button>
+          </div>
+          <button type="button" data-eclater aria-pressed="false"><span aria-hidden="true">✳</span> Vue éclatée</button>
+          <button type="button" data-recentrer><span aria-hidden="true">↺</span><span class="visuellement-cache">Recentrer</span></button>
+          <button type="button" data-photo3d><span aria-hidden="true">📷</span><span class="visuellement-cache">Télécharger une photo de cette vue</span></button>
+        </div>
+      </div>
+      <div class="scene" data-scene tabindex="0" aria-describedby="aide-scene">
+        <p class="compteur compteur-scene"><span class="compteur__chiffre" data-compteur style="font-size:1.4rem">003 412</span><span class="compteur__legende">km au compteur</span></p>
+        <div class="scene__plateau" aria-hidden="true"></div>
+        <div class="scene__rosalie"></div>
+        <div class="commandes" role="group" aria-label="Changer de vue">
+          <button type="button" data-vue="fr" aria-pressed="true">Côté FR</button>
+          <button type="button" data-vue="arriere" aria-pressed="false">Arrière</button>
+          <button type="button" data-vue="es" aria-pressed="false">Côté ES</button>
+          <button type="button" data-vue="dessus" aria-pressed="false">Dessus</button>
+          <button type="button" data-vue="rendu" data-vue-rendu aria-pressed="false" hidden>Rendu 3D</button>
+        </div>
+      </div>
+      <div class="carte fiche-point" data-fiche tabindex="-1" aria-live="polite" hidden></div>
+      <div class="carte atelier__panneau" data-panneau-idee tabindex="-1" aria-live="polite" hidden></div>
+      <p class="petit" id="aide-scene" style="margin-top:12px" data-aide-dessin><strong data-description></strong> · Glissez ou utilisez les flèches ← → pour tourner. Touchez un rond jaune numéroté pour ouvrir un élément.</p>
+      <p class="petit" style="margin-top:12px" data-aide-3d hidden><strong>Modèle 3D habillé par Lino, d'après les plans de la vraie Rosalie</strong> · Glissez pour tourner, pincez ou molette + Ctrl pour zoomer. « Vue éclatée » sépare les 1 478 pièces, « Plan technique » montre la structure.</p>
+    </div>
+  </section>
+
+  <section class="section mur-idees" aria-labelledby="titre-mur">
+    <div class="conteneur">
+      <div class="mur-idees__tete">
+        <div>
+          <span class="tag">l'atelier · vos idées pour la Rosalie</span>
+          <h2 id="titre-mur">Le mur à idées</h2>
+          <p>La Rosalie appartient à tout le monde. Proposez une amélioration directement sur elle, soutenez celles des autres : les plus soutenues sont fabriquées par l'équipe avant la prochaine tournée.</p>
+          <p class="note" data-mur-attente></p>
+        </div>
+        <div class="champ mur-idees__tri">
+          <label for="mur-tri">Trier par</label>
+          <select id="mur-tri" data-mur-tri><option value="soutiens">Les plus soutenues</option><option value="recent">Les plus récentes</option></select>
+        </div>
+      </div>
+      <div class="filtres" data-mur-filtres role="group" aria-label="Filtrer par partie de la Rosalie"></div>
+      <ul class="mur" data-mur aria-live="polite"></ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-vraie">
+    <div class="conteneur grille-3">
+      <div class="carte"><span class="numero">↻</span><h3 style="margin-top:12px">Habillée à la main</h3><p>Modélisée en 3D puis habillée par l'équipe, aux couleurs de la charte : un seul habillage, reconnaissable partout.</p></div>
+      <div class="carte"><span class="numero">⌖</span><h3 style="margin-top:12px">Elle se suit en direct</h3><p>Une balise GPS dans son fanion : voyez où elle est et quand elle passe près de chez vous.</p><a href="ou-est-la-rosalie.html">Où est la Rosalie ?</a></div>
+      <div class="carte"><span class="numero">✪</span><h3 style="margin-top:12px">Elle tamponne votre carnet</h3><p>Découvrez 5 de ses éléments : c'est un tampon de plus dans votre carnet de route.</p><a href="carnet.html">Mon carnet de route</a></div>
+    </div>
+  </section>
+</main>
+<script src="js/demo.js" defer></script>
+</body>
+</html>

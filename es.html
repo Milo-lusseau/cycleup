@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cycle'Up · Cada opinión hace avanzar la Rosalie</title>
+  <meta name="description" content="La web de participación sobre el transporte entre Tarbes y Bagnères-de-Bigorre: opine en 10 segundos, proponga ideas y vea lo que cambian.">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="alternate" hreflang="fr" href="index.html">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/rosalie.js" defer></script>
+  <script src="js/lib/three.min.js" defer></script>
+  <script src="js/lib/gltf.min.js" defer></script>
+  <script src="js/rosalie3d-modele.js" defer></script>
+  <script src="js/rosalie3d.js" defer></script>
+  <script src="js/vitrine.js" defer></script>
+  <script src="js/accueil.js" defer></script>
+</head>
+<body data-page="es-accueil">
+
+<main id="contenu">
+  <section class="hero hero--route" aria-labelledby="titre-accueil">
+    <div class="conteneur hero__haut">
+      <div class="hero__texte">
+        <span class="tag hero__entree" style="--i:0">km 0 · estación de Tarbes</span>
+        <h1 id="titre-accueil" class="hero__titre"><span style="--i:1">Cada opinión</span> <span style="--i:2">hace avanzar</span> <span style="--i:3">la Rosalie</span></h1>
+        <p class="hero__intro hero__entree" style="--i:4">La web de participación sobre el transporte entre Tarbes y Bagnères-de-Bigorre: opine en 10 segundos, proponga sus ideas y vea lo que cambian.</p>
+        <div class="hero__actions hero__entree" style="--i:5">
+          <a class="bouton" href="es-opinar.html">Dar mi opinión</a>
+          <a class="bouton bouton--secondaire" href="es-rosalie.html">Conocer la Rosalie</a>
+        </div>
+      </div>
+      <div class="compteur compteur--route hero__entree" style="--i:6">
+        <span class="visuellement-cache"><span data-compteur>003 412</span> kilómetros recorridos juntos</span>
+        <span class="odometre" data-odometre aria-hidden="true"></span>
+        <span class="compteur__legende" aria-hidden="true">km recorridos juntos · 1 opinión = 1 km</span>
+        <span class="compteur__direct" data-direct-accueil aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="scene-route" data-scene-route aria-hidden="true">
+      <div class="simple-rosalie" data-simple-rosalie></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-role">
+    <div class="conteneur">
+      <span class="tag">de un lado a otro de los Pirineos</span>
+      <h2 id="titre-role" style="margin-top:14px">¿Para qué sirve esta web?</h2>
+      <p style="max-width:760px">Cycle'Up recoge la opinión de los habitantes para ayudar a los municipios a decidir el transporte de mañana. La versión en español está pensada para nuestros vecinos de Boltaña y de todo el Pirineo aragonés: los mismos valles, las mismas preguntas. Cuatro maneras de participar:</p>
+      <ol class="grille-4" style="list-style:none;padding:0;margin:32px 0">
+        <li class="carte facon"><span class="numero">1</span><h3>Opinar</h3><p>Una pregunta, tres fichas: 10 segundos, de forma anónima.</p><a href="es-opinar.html">Votar ahora</a></li>
+        <li class="carte facon"><span class="numero">2</span><h3>Conocer la Rosalie</h3><p>Nuestra oficina de votación con pedales, en 3D.</p><a href="es-rosalie.html">Verla en 3D</a></li>
+        <li class="carte facon"><span class="numero">3</span><h3>Proponer una idea</h3><p>Una calle oscura, un autobús que falta… El mapa está en francés, pero sus ideas son bienvenidas en español.</p><a href="carte.html" lang="fr">Ver el mapa (en francés)</a></li>
+        <li class="carte facon"><span class="numero">4</span><h3>Llamarnos</h3><p>Los martes de 18 h a 20 h, también en español.</p><a href="tel:+33500402040">+33 5 00 40 20 40</a></li>
+      </ol>
+      <p>Tres maneras de participar, <strong>todas anónimas</strong>: aquí en línea, a bordo cuando pasa la Rosalie o por teléfono. Y cada una pesa lo mismo: un tercio del resultado.</p>
+    </div>
+  </section>
+
+  <section class="vitrine" data-vitrine="compact"></section>
+
+  <section class="section" aria-label="¿Sabía que…? y la ruta en cifras">
+    <div class="conteneur duo">
+      <div class="carte saviez-vous" data-saviez-vous aria-live="polite">
+        <p class="petit" style="color:var(--encre)">¿SABÍA QUE…? · <span data-astuce-numero>1 / 6</span></p>
+        <h2 data-astuce>Entre Tarbes y Bagnères, 8 de cada 10 trayectos se hacen en coche.</h2>
+        <p>¿Y usted, cómo se desplaza? <a href="es-opinar.html">Dé su opinión en 10 segundos.</a></p>
+        <div class="saviez-vous__nav">
+          <button type="button" data-precedent>← Anterior</button>
+          <button type="button" data-suivant>Siguiente →</button>
+        </div>
+      </div>
+      <div>
+        <h2>La ruta en cifras</h2>
+        <p>Todo lo que los habitantes ya han hecho avanzar, actualizado en directo.</p>
+        <ul class="chiffres-route" data-chiffres-route>
+          <li><strong data-chiffre="avis">0</strong><span>opiniones</span><a href="es-opinar.html">Añadir la mía</a></li>
+          <li><strong data-chiffre="idees">0</strong><span>ideas en el mapa</span><a href="carte.html" lang="fr">Ver el mapa</a></li>
+          <li><strong data-chiffre="soutiens">0</strong><span>apoyos a ideas</span><a href="carte.html" lang="fr">Apoyar una idea</a></li>
+          <li><strong data-chiffre="faits">0</strong><span>peticiones realizadas</span><a href="resultats.html" lang="fr">Ver cuáles</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/demo.js" defer></script>
+</body>
+</html>

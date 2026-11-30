@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comprendre le trajet · Cycle'Up</title>
+  <meta name="description" content="Le constat sur les transports entre Tarbes et Bagnères, les témoignages des habitants, un futur possible en 2040 et un simulateur pour comparer vos trajets.">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/comprendre.js" defer></script>
+</head>
+<body data-page="comprendre">
+
+<main id="contenu">
+  <header class="conteneur entete-page">
+    <span class="tag">km 0 → km 12 · le trajet</span>
+    <h1>Comprendre le trajet</h1>
+    <p>22 km, 6 communes, une vallée. Avant de donner votre avis, trois arrêts pour comprendre pourquoi on en parle.</p>
+  </header>
+
+  <section class="km-section" id="pourquoi" aria-labelledby="titre-pourquoi">
+    <div class="conteneur">
+      <span class="tag">km 3 · pourquoi</span>
+      <h2 id="titre-pourquoi" style="margin-top:12px">Le constat en trois bornes</h2>
+      <div class="bornes">
+        <div class="borne-chiffre"><div class="haut">8 / 10</div><div class="bas">trajets se font en voiture, souvent seul au volant</div></div>
+        <div class="borne-chiffre"><div class="haut">21 %</div><div class="bas">du budget d'un ménage rural part dans les déplacements</div></div>
+        <div class="borne-chiffre"><div class="haut">19 h 30</div><div class="bas">l'heure du dernier bus vers Bagnères en semaine</div></div>
+      </div>
+      <p class="petit" style="margin-top:16px">Chiffres de démonstration pour la SAÉ, ordres de grandeur issus d'études nationales sur les mobilités rurales.</p>
+    </div>
+  </section>
+
+  <section class="km-section" id="aujourdhui" aria-labelledby="titre-auj">
+    <div class="conteneur">
+      <span class="tag">km 7 · aujourd'hui</span>
+      <h2 id="titre-auj" style="margin-top:12px">Ils font le trajet tous les jours</h2>
+      <p>Des auto-stoppeurs du quotidien : chacun lève le pouce pour une raison différente.</p>
+      <div class="autostoppeurs" data-temoignages aria-live="polite"></div>
+      <div class="carte-grille">
+        <form class="carte" data-raconter novalidate>
+          <h3>Racontez votre trajet</h3>
+          <p class="petit">Publié après relecture, sans votre nom. Il ajoute 1 km au compteur.</p>
+          <div class="champ"><label for="r-texte">Votre trajet en une ou deux phrases (obligatoire)</label><textarea id="r-texte" maxlength="280"></textarea><p class="erreur" data-err hidden>Écrivez au moins 10 caractères.</p></div>
+          <div class="champ"><label for="r-qui">Vous êtes…</label><input id="r-qui" placeholder="Étudiante, parent, retraité…" maxlength="30"></div>
+          <div class="champ"><label for="r-lieu">Vous habitez</label><select id="r-lieu"><option>Tarbes</option><option>Soues</option><option>Séméac</option><option>Montgaillard</option><option>Pouzac</option><option>Bagnères</option></select></div>
+          <button class="bouton" type="submit">Envoyer mon témoignage</button>
+        </form>
+        <div>
+          <div class="carte" style="background:var(--jaune);color:var(--encre)"><p class="petit" style="color:var(--encre);margin:0">POURQUOI RACONTER ?</p><p style="font:400 1.8rem/1.15 var(--f-titre);text-transform:uppercase;margin:10px 0">Un trajet raconté pèse plus qu'un chiffre.</p><p style="margin:0">Les témoignages sont lus aux élus avec les résultats de chaque débat. Ils ne portent jamais de nom.</p></div>
+          <div class="carte confirmation" data-merci-temo tabindex="-1" hidden><h2>Merci !</h2><p>Votre témoignage sera relu par l'équipe puis rejoindra les autres auto-stoppeurs.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="km-section" id="2040" aria-labelledby="titre-2040">
+    <div class="conteneur">
+      <span class="tag">km 12 · 2040</span>
+      <h2 id="titre-2040" style="margin-top:12px">Et si on était en 2040 ?</h2>
+      <div class="carte-grille">
+        <article class="journal-2040">
+          <p style="font:700 .75rem var(--f-chiffre);margin:0">LE LIEN DES PYRÉNÉES · MARDI 13 NOVEMBRE 2040 · ÉDITION DE LA VALLÉE</p>
+          <h3>Les Rosalie relais fêtent leurs dix ans</h3>
+          <p><em>Elles stationnent devant chaque mairie, se louent au trajet et se rechargent au soleil.</em></p>
+          <p>Ce matin à Pouzac, Jeanne, 71 ans, a pris la Rosalie relais jusqu'au marché de Bagnères : « Avant, je dépendais de mon fils. Maintenant, je pédale un peu et le moteur fait le reste. » Depuis 2030, le trajet Tarbes-Bagnères compte deux fois moins de voitures aux heures de pointe.</p>
+          <p>Tout est parti d'une concertation de 2026 : une Rosalie au toit à carreaux, un compteur kilométrique et des milliers de jetons glissés dans un panier.</p>
+          <p class="petit" style="margin:0">Article de fiction · atelier design fiction de la SAÉ 301</p>
+        </article>
+        <div class="carte">
+          <h3>Le simulateur de trajet</h3>
+          <p class="petit">Comparez votre trajet d'aujourd'hui avec ceux de demain.</p>
+          <div class="champ"><label for="s-de">Je pars de</label><select id="s-de"><option>Tarbes</option><option>Soues</option><option>Séméac</option><option selected>Montgaillard</option><option>Pouzac</option><option>Bagnères-de-Bigorre</option></select></div>
+          <div class="champ"><label for="s-vers">Je vais à</label><select id="s-vers"><option selected>Tarbes</option><option>Soues</option><option>Séméac</option><option>Montgaillard</option><option>Pouzac</option><option>Bagnères-de-Bigorre</option></select></div>
+          <div class="champ"><label for="s-freq">Allers-retours par semaine : <span data-freq-valeur>5</span></label><input id="s-freq" type="range" min="1" max="10" value="5" style="padding:0;border:0;accent-color:var(--sapin)"></div>
+        </div>
+      </div>
+      <div style="margin-top:24px">
+        <p aria-live="polite" data-resume style="font-size:1.15rem"></p>
+        <ul class="trajets" style="list-style:none;padding:0" data-trajets></ul>
+        <p class="petit">Estimations simplifiées : 46 semaines par an, émissions moyennes par mode, tarif bus de 1,50 €.</p>
+        <p style="margin-top:20px"><a class="bouton" href="avis.html">Maintenant, donner mon avis</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/demo.js" defer></script>
+</body>
+</html>

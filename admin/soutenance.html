@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Mode soutenance · Espace équipe Cycle'Up</title>
+  <link rel="icon" href="../img/logo-cycleup.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="../css/pitch.css">
+  <script src="../js/donnees.js" defer></script>
+  <script src="../js/pitch-diapos.js" defer></script>
+  <script src="../js/pitch.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-admin="soutenance">
+<main>
+  <div class="adm-titre"><div><h1>Mode soutenance</h1><p>Le pitch complet, en 7 parties comme demandé (slide 92). Un seul bouton fait avancer les diapositives sur l'écran de projection, le rideau, le dévoilement de la Rosalie et le vote de la salle.</p></div>
+    <div class="regie__actions">
+      <div class="seg-duree" role="group" aria-label="Durée du pitch"><button type="button" data-duree="6">6 min</button><button type="button" data-duree="8">8 min</button></div>
+      <button class="btn" type="button" data-exporter-pdf>⤓ Exporter en PDF</button>
+      <button class="btn btn--jaune" type="button" data-ouvrir-projection>▶ Ouvrir la présentation</button>
+    </div></div>
+
+  <div class="regie2">
+    <section class="regie2__scene" aria-live="polite">
+      <div class="apercu-diapo" data-apercu></div>
+      <div class="regie2__orateur">
+        <p class="regie__sur"><span data-partie-label></span> · <span data-chrono-partie class="regie__chrono">00:00</span> / <span data-budget>0:30</span></p>
+        <h2 data-orateur>Kenzo</h2>
+        <div class="regie2__jauge"><i data-jauge-partie></i></div>
+        <p class="regie__geste" data-notes></p>
+      </div>
+      <div class="regie__boutons">
+        <button class="btn regie__retour" type="button" data-precedent-soutenance>← Retour</button>
+        <button class="btn btn--jaune regie__suivant" type="button" data-suivant-soutenance>Suivant</button>
+      </div>
+      <div class="regie__jauges regie__jauges--3">
+        <p><span>Temps total</span><strong data-chrono>00:00</strong><span data-total-budget>sur 6:00</span></p>
+        <p><span>Votes de la salle</span><strong data-votes-salle>0</strong><span data-votes-detail></span></p>
+        <p><span>La Rosalie</span><strong data-drap-etat>sous le drap</strong><span>sur tous les écrans</span></p>
+      </div>
+    </section>
+    <aside class="regie2__cote">
+      <p class="regie2__suite-titre">Ensuite</p>
+      <div class="apercu-diapo apercu-diapo--petit" data-apercu-suivant></div>
+      <ol class="regie__etapes regie2__liste" data-liste-diapos></ol>
+    </aside>
+  </div>
+  <p class="raccourcis" style="margin-top:20px">Clavier ou télécommande : <kbd>→</kbd> <kbd>Espace</kbd> diapositive suivante · <kbd>←</kbd> précédente · sur l'écran de projection : <kbd>F</kbd> plein écran, <kbd>B</kbd> écran noir · <button class="lien-bouton" type="button" data-raz-vote>Remettre le vote à zéro (répétition)</button></p>
+
+  <section class="bloc preparer" aria-labelledby="titre-preparer">
+    <h2 id="titre-preparer">Préparer le pitch</h2>
+    <p class="note">Ces réponses s'affichent directement dans les diapositives « Les tests » et « Le bilan ». Remplissez-les jeudi après l'analyse des tests ; tant qu'un champ est vide, la diapositive reste présentable.</p>
+    <form data-form-pitch>
+      <fieldset><legend>Les tests (partie 5)</legend>
+        <div class="preparer__ligne">
+          <label>Sessions filmées <input type="number" min="0" max="20" name="sessions"></label>
+          <label>Score SUS moyen (sur 100) <input type="number" min="0" max="100" step="0.5" name="sus" placeholder="ex. 74"></label>
+          <label>Scénarios réussis sans aide (%) <input type="number" min="0" max="100" name="reussite" placeholder="ex. 85"></label>
+        </div>
+        <label class="preparer__large">La phrase d'un testeur <input type="text" name="citation" maxlength="140" placeholder="ex. J'ai compris tout de suite à quoi servait le site."></label>
+        <table class="tableau preparer__pb"><thead><tr><th>Problème repéré</th><th>Testeurs</th><th>Gravité</th><th>Correction</th><th>Fait</th></tr></thead><tbody data-problemes></tbody></table>
+      </fieldset>
+      <fieldset><legend>Le bilan (partie 7)</legend>
+        <div class="preparer__ligne">
+          <label>Ce qui a marché <span class="note">une idée par ligne</span><textarea name="marche" rows="4"></textarea></label>
+          <label>Ce qu'on referait autrement <span class="note">une idée par ligne</span><textarea name="autrement" rows="4"></textarea></label>
+        </div>
+        <label class="preparer__large">La phrase de fin <input type="text" name="suite" maxlength="120"></label>
+      </fieldset>
+      <p class="preparer__boutons"><button class="btn btn--jaune" type="submit">Enregistrer</button> <button class="lien-bouton" type="button" data-pitch-defaut>Revenir aux textes proposés</button> <span class="note" data-pitch-ok aria-live="polite"></span></p>
+    </form>
+  </section>
+</main>
+<script src="../js/demo.js" defer></script>
+</body>
+</html>

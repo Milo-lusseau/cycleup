@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tournée · Espace équipe Cycle'Up</title>
+  <link rel="icon" href="../img/logo-cycleup.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/donnees.js" defer></script>
+  <script src="../js/territoire.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-admin="tournee">
+<main>
+  <div class="adm-titre"><div><h1>Tournée</h1><p>Placez la Rosalie, lancez le suivi en direct et gérez les étapes. Ouvrez « Où est la Rosalie ? » dans un autre onglet pour voir le site bouger.</p></div><p data-statut-direct></p></div>
+  <div class="adm-grille">
+    <div class="territoire" data-territoire></div>
+    <div class="bloc" style="display:grid;gap:16px">
+      <h2>Balise GPS</h2>
+      <div class="champ"><label for="t-gps">Position sur la route · <span data-gps-texte></span></label><input id="t-gps" type="range" min="0" max="1000" style="padding:0;border:0;accent-color:var(--sapin)"></div>
+      <button class="btn btn--ok" type="button" data-direct>▶ Simuler le trajet en direct</button>
+      <a class="btn" href="../ou-est-la-rosalie.html" target="_blank" rel="noopener">Voir la page publique ↗</a>
+    </div>
+  </div>
+  <section class="bloc" style="margin-top:24px;overflow-x:auto" aria-labelledby="t-et">
+    <h2 id="t-et">Étapes</h2>
+    <table class="tableau"><thead><tr><th>Lieu</th><th>Commune</th><th>Date</th><th>Heure</th><th>État</th><th>Bilan</th><th></th></tr></thead><tbody data-etapes></tbody></table>
+    <form class="ligne-form" data-ajout-etape novalidate style="margin-top:16px">
+      <label>Lieu<input id="e-lieu"></label>
+      <label>Commune<select id="e-commune"><option>Tarbes</option><option>Soues</option><option>Séméac</option><option>Montgaillard</option><option>Pouzac</option><option>Bagnères-de-Bigorre</option></select></label>
+      <label>Date<input id="e-date" type="date"></label>
+      <label>Heure<input id="e-heure" type="time" value="18:00"></label>
+      <button class="btn btn--ok" type="submit">Ajouter l'étape</button>
+    </form>
+  </section>
+</main>
+<script src="../js/demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Modération · Espace équipe Cycle'Up</title>
+  <link rel="icon" href="../img/logo-cycleup.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/donnees.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-admin="moderation">
+<main>
+  <div class="adm-titre"><div><h1>Modération</h1><p>Relire sous 48 h, selon la <a href="../charte-moderation.html" target="_blank" rel="noopener">charte</a>. Rien n'est supprimé en silence.</p></div>
+    <p class="raccourcis">Clavier : <kbd>↑</kbd><kbd>↓</kbd> naviguer · <kbd>P</kbd> publier · <kbd>R</kbd> refuser</p></div>
+  <div class="onglets" role="tablist" aria-label="Type de contenu">
+    <button type="button" role="tab" data-onglet="idees">Idées · <span>0</span></button>
+    <button type="button" role="tab" data-onglet="temoignages">Témoignages · <span>0</span></button>
+    <button type="button" role="tab" data-onglet="rosalie">Idées Rosalie · <span>0</span></button>
+    <button type="button" role="tab" data-onglet="messages">Messages · <span>0</span></button>
+  </div>
+  <div class="filtres" data-filtre-vue role="group" aria-label="Filtrer par état">
+    <button class="filtre" type="button" data-vue="attente" aria-pressed="true">En attente</button>
+    <button class="filtre" type="button" data-vue="publiee" aria-pressed="false">Publiées</button>
+    <button class="filtre" type="button" data-vue="refusee" aria-pressed="false">Refusées</button>
+    <button class="filtre" type="button" data-vue="tout" aria-pressed="false">Tout</button>
+  </div>
+  <ul class="file" data-file aria-live="polite"></ul>
+</main>
+<script src="../js/demo.js" defer></script>
+</body>
+</html>

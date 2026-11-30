@@ -1,0 +1,19 @@
+OÙ DÉPOSER LE RENDU 3D DE LA ROSALIE HABILLÉE
+
+1. UNE SEULE IMAGE
+   Déposer le rendu ici, avec exactement ce nom :
+   img/rosalie-habillee.png
+   PNG à fond transparent conseillé, environ 1600 px de large.
+   Il apparaît tout seul dans la vitrine de l'accueil et en haut de la page « La Rosalie ».
+
+2. BONUS : LA ROSALIE QUI TOURNE À 360°
+   Exporter une suite d'images depuis le logiciel 3D (caméra qui tourne autour de la Rosalie),
+   par exemple 24 ou 36 images, et les déposer dans un dossier img/rendu-360/ :
+   img/rendu-360/01.png, 02.png, 03.png … (deux chiffres, sans trou dans la numérotation)
+   Le site les détecte et la Rosalie tourne toute seule ; on peut aussi la faire tourner
+   en glissant la souris ou le doigt, ou avec les flèches du clavier.
+
+3. LE DÉVOILEMENT PENDANT LE PITCH
+   Tant que le drap est en place, chaque visiteur peut le soulever lui-même.
+   Pour la soutenance : Espace équipe > Paramètres > « Rosalie dévoilée pour tout le monde ».
+   Sur tous les onglets ouverts du site, le drap s'envole et le rendu apparaît en direct.

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cycle'Up · Chaque avis fait avancer la Rosalie</title>
+  <meta name="description" content="Le site de concertation sur les transports entre Tarbes et Bagnères-de-Bigorre : donnez votre avis en 10 secondes, proposez vos idées et voyez ce qu'elles changent.">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/rosalie.js" defer></script>
+  <script src="js/lib/three.min.js" defer></script>
+  <script src="js/lib/gltf.min.js" defer></script>
+  <script src="js/rosalie3d-modele.js" defer></script>
+  <script src="js/rosalie3d.js" defer></script>
+  <script src="js/vitrine.js" defer></script>
+  <script src="js/accueil.js" defer></script>
+</head>
+<body data-page="accueil">
+
+<main id="contenu">
+
+  <section class="hero hero--route" aria-labelledby="titre-accueil">
+    <div class="conteneur hero__haut">
+      <div class="hero__texte">
+        <span class="tag hero__entree" style="--i:0">km 0 · gare de Tarbes</span>
+        <h1 id="titre-accueil" class="hero__titre"><span style="--i:1">Chaque avis</span> <span style="--i:2">fait avancer</span> <span style="--i:3">la Rosalie</span></h1>
+        <p class="hero__intro hero__entree" style="--i:4">Le site de concertation sur les transports entre Tarbes et Bagnères-de-Bigorre : donnez votre avis en 10 secondes, proposez vos idées et voyez ce qu'elles changent.</p>
+        <div class="hero__actions hero__entree" style="--i:5">
+          <a class="bouton" href="avis.html">Donner mon avis</a>
+          <a class="bouton bouton--secondaire" href="ou-est-la-rosalie.html">Où est la Rosalie ?</a>
+        </div>
+      </div>
+      <div class="compteur compteur--route hero__entree" style="--i:6">
+        <span class="visuellement-cache"><span data-compteur>003 412</span> kilomètres parcourus ensemble</span>
+        <span class="odometre" data-odometre aria-hidden="true"></span>
+        <span class="compteur__legende" aria-hidden="true">km parcourus ensemble · 1 avis = 1 km</span>
+        <span class="compteur__direct" data-direct-accueil aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="scene-route" data-scene-route aria-hidden="true">
+      <div class="simple-rosalie" data-simple-rosalie></div>
+    </div>
+
+    <nav class="barre-route" aria-label="Étapes du trajet">
+      <ol class="conteneur">
+        <li class="actif"><a href="index.html" aria-current="step"><span class="borne">km 0</span></a> Départ</li>
+        <li><a href="comprendre.html#pourquoi"><span class="borne">km 3</span></a> Pourquoi</li>
+        <li><a href="comprendre.html#aujourdhui"><span class="borne">km 7</span></a> Aujourd'hui</li>
+        <li><a href="comprendre.html#2040"><span class="borne">km 12</span></a> 2040</li>
+        <li><a href="avis.html"><span class="borne">km 16</span></a> Le débat</li>
+        <li><a href="resultats.html"><span class="borne">km 20</span></a> Arrivée</li>
+      </ol>
+    </nav>
+  </section>
+
+  <section class="section" aria-labelledby="titre-role">
+    <div class="conteneur">
+      <h2 id="titre-role">À quoi sert ce site ?</h2>
+      <p>Cycle'Up recueille l'avis des habitants pour aider les communes à décider des transports de demain. Quatre façons de participer :</p>
+      <ol class="grille-4" style="list-style:none;padding:0;margin:32px 0">
+        <li class="carte facon"><span class="numero">1</span><h3>Comprendre</h3><p>Le constat, les témoignages des habitants et un futur possible en 2040.</p><a href="comprendre.html">Lire le trajet</a></li>
+        <li class="carte facon"><span class="numero">2</span><h3>Donner mon avis</h3><p>Une question, trois jetons : 10 secondes, anonyme.</p><a href="avis.html">Voter maintenant</a></li>
+        <li class="carte facon"><span class="numero">3</span><h3>Signaler ou proposer</h3><p>Une rue où vous ne vous sentez pas en sécurité, ou une idée pour mieux circuler.</p><a href="carte.html">Voir la carte</a></li>
+        <li class="carte facon"><span class="numero">4</span><h3>Voir ce qui change</h3><p>Chaque demande est suivie : promise, faite, ou encore en discussion.</p><a href="resultats.html">Voir les résultats</a></li>
+      </ol>
+      <p>Trois façons de participer, <strong>toutes anonymes</strong> : ici en ligne, sur place quand la Rosalie passe, ou par téléphone le mardi soir au <a href="tel:+33500402040">+33 5 00 40 20 40</a>.</p>
+    </div>
+  </section>
+
+  <section class="vitrine" data-vitrine="compact"></section>
+
+  <section class="section" aria-label="Le saviez-vous et la route en chiffres">
+    <div class="conteneur duo">
+      <div class="carte saviez-vous" data-saviez-vous aria-live="polite">
+        <p class="petit" style="color:var(--encre)">LE SAVIEZ-VOUS ? · <span data-astuce-numero>1 / 6</span></p>
+        <h2 data-astuce>Entre Tarbes et Bagnères, 8 trajets sur 10 se font en voiture, souvent seul au volant.</h2>
+        <p>Et vous, comment feriez-vous sans ? <a href="comprendre.html#aujourdhui">Racontez votre trajet en 1 minute.</a></p>
+        <div class="saviez-vous__nav">
+          <button type="button" data-precedent>← Précédent</button>
+          <button type="button" data-suivant>Suivant →</button>
+        </div>
+      </div>
+      <div>
+        <h2>La route en chiffres</h2>
+        <p>Tout ce que les habitants ont déjà fait avancer, mis à jour en direct.</p>
+        <ul class="chiffres-route" data-chiffres-route>
+          <li><strong data-chiffre="avis">0</strong><span>avis donnés</span><a href="avis.html">Ajouter le mien</a></li>
+          <li><strong data-chiffre="idees">0</strong><span>idées sur la carte</span><a href="carte.html">Voir la carte</a></li>
+          <li><strong data-chiffre="soutiens">0</strong><span>soutiens aux idées</span><a href="carte.html">Soutenir une idée</a></li>
+          <li><strong data-chiffre="faits">0</strong><span>demandes réalisées</span><a href="resultats.html">Voir lesquelles</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="js/demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>À bord · Espace équipe Cycle'Up</title>
+  <link rel="icon" href="../img/logo-cycleup.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/donnees.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-admin="bord">
+<main>
+  <div class="adm-titre"><div><h1>À bord</h1><p>Sur la tablette de la Rosalie : un habitant glisse son jeton, vous touchez la même couleur. Chaque jeton ajoute 1 km.</p></div><button class="btn" type="button" data-plein-ecran>⛶ Plein écran</button></div>
+  <div class="filtres" role="group" aria-label="D'où vient l'avis ?" style="margin-bottom:16px">
+    <button class="filtre" type="button" data-canal="bord" aria-pressed="true">🚲 À bord de la Rosalie</button>
+    <button class="filtre" type="button" data-canal="telephone" aria-pressed="false">☎ Permanence téléphone</button>
+  </div>
+  <section class="tablette" aria-labelledby="t-tab">
+    <p style="font:700 .9rem var(--f-chiffre);color:var(--jaune);margin:0" data-lieu></p>
+    <h2 id="t-tab" data-q></h2>
+    <div class="gros-jetons">
+      <button class="gros-jeton gros-jeton--accord" type="button" data-jeton="accord"><span aria-hidden="true">✓</span>D'accord</button>
+      <button class="gros-jeton gros-jeton--hesite" type="button" data-jeton="hesite"><span aria-hidden="true">?</span>J'hésite</button>
+      <button class="gros-jeton gros-jeton--contre" type="button" data-jeton="contre"><span aria-hidden="true">✕</span>Pas d'accord</button>
+    </div>
+    <div class="compteurs" aria-live="polite">
+      <p>CETTE SESSION<strong data-session>0</strong></p>
+      <p><span data-bord-libelle>À BORD AU TOTAL</span><strong data-bord>0</strong></p>
+      <p>COMPTEUR<strong data-km>000 000</strong></p>
+    </div>
+    <button class="btn" type="button" data-annuler style="margin-top:12px">↶ Annuler le dernier jeton</button>
+  </section>
+  <form class="bloc" data-idee-bord novalidate style="margin-top:24px">
+    <h2>Une idée dite à voix haute ?</h2>
+    <div class="ligne-form">
+      <label>Type<select id="b-type"><option value="idee">Idée</option><option value="point-noir">Point noir</option><option value="question">Question</option></select></label>
+      <label style="flex:1">Titre<input id="b-titre" maxlength="80"></label>
+      <label>Commune<select id="b-commune"><option>Tarbes</option><option>Soues</option><option>Séméac</option><option>Montgaillard</option><option>Pouzac</option><option>Bagnères-de-Bigorre</option></select></label>
+    </div>
+    <div class="champ" style="margin-top:12px"><label for="b-desc">Détails</label><textarea id="b-desc"></textarea></div>
+    <button class="btn btn--ok" type="submit">Ajouter à la modération</button>
+  </form>
+</main>
+<script src="../js/demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les résultats : vous avez dit, on a fait · Cycle'Up</title>
+  <meta name="description" content="Le carnet de bord de la concertation : ce qui est promis, en test, fait ou encore à discuter, et d'où vient chaque décision.">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/resultats.js" defer></script>
+</head>
+<body data-page="resultats">
+
+<main id="contenu">
+  <header class="conteneur entete-page">
+    <span class="tag">km 20 · arrivée</span>
+    <h1>Vous avez dit… on a fait</h1>
+    <p>Chaque demande est suivie jusqu'au bout. Rien ne disparaît : ce qui n'est pas retenu est expliqué.</p>
+    <div class="carte" style="max-width:760px;margin-top:20px">
+      <p class="petit" style="margin:0 0 8px" data-jauge-texte></p>
+      <div class="jauge" role="presentation"><span data-jauge style="width:0"></span></div>
+    </div>
+  </header>
+
+  <section class="conteneur" aria-label="Carnet de bord des décisions">
+    <div class="filtres" role="group" aria-label="Filtrer par statut">
+      <button class="filtre" type="button" data-statut-filtre="tout" aria-pressed="true">Tout</button>
+      <button class="filtre" type="button" data-statut-filtre="promis" aria-pressed="false">Promis</button>
+      <button class="filtre" type="button" data-statut-filtre="test" aria-pressed="false">En test</button>
+      <button class="filtre" type="button" data-statut-filtre="fait" aria-pressed="false">Fait</button>
+      <button class="filtre" type="button" data-statut-filtre="discuter" aria-pressed="false">À discuter</button>
+    </div>
+    <div class="kanban" data-kanban aria-live="polite"></div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-votes">
+    <div class="conteneur carte-grille">
+      <div>
+        <h2 id="titre-votes">Les débats clos</h2>
+        <div style="display:grid;gap:20px" data-votes-clos></div>
+        <p style="margin-top:20px"><a class="bouton" href="avis.html">Voter sur la question du moment</a></p>
+      </div>
+      <div>
+        <h2>Les idées qui ont une réponse</h2>
+        <ul class="liste-idees" data-reponses></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/demo.js" defer></script>
+</body>
+</html>

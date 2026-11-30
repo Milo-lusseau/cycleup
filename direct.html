@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>En direct : la salle vote · Cycle'Up</title>
+  <meta name="description" content="Écran de projection : la question du moment, les votes en direct, le compteur de la Rosalie et le QR code pour participer.">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/direct.css">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/territoire.js" defer></script>
+  <script src="js/lib/qrcode.js" defer></script>
+  <script src="js/direct.js" defer></script>
+  <script src="js/spectacle.js" defer></script>
+</head>
+<body class="direct">
+<main id="contenu">
+  <header class="direct__barre">
+    <a href="index.html" aria-label="Retour au site Cycle'Up"><img src="img/logo-cycleup-clair.svg" alt="Cycle'Up"></a>
+    <p class="en-direct" data-etat>EN DIRECT</p>
+    <p class="direct__connectes" data-connectes></p>
+    <button type="button" class="direct__bouton" data-plein-ecran>⛶ Plein écran</button>
+  </header>
+
+  <section class="direct__scene" aria-labelledby="titre-direct">
+    <div class="direct__question">
+      <p class="direct__sur">LA QUESTION DU MOMENT</p>
+      <h1 id="titre-direct" data-question>…</h1>
+      <div class="urnes" data-urnes aria-live="polite"></div>
+      <p class="direct__total"><strong data-total>0</strong> avis · dont <strong data-bord>0</strong> à bord de la Rosalie</p>
+    </div>
+
+    <aside class="direct__qr" aria-labelledby="titre-qr">
+      <h2 id="titre-qr">À vous de voter</h2>
+      <div class="direct__code" data-qr></div>
+      <p class="direct__adresse" data-adresse></p>
+      <ol>
+        <li>Scannez le QR code</li>
+        <li>Choisissez un jeton</li>
+        <li>Regardez l'écran : la Rosalie avance</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="direct__route" aria-label="Compteur kilométrique">
+    <p class="compteur"><span class="compteur__chiffre" data-km>000 000</span><span class="compteur__legende">km parcourus ensemble · 1 avis = 1 km</span></p>
+    <div class="direct__piste" data-piste></div>
+  </section>
+
+  <p class="direct__fil" aria-live="off"><span data-fil></span></p>
+</main>
+<div class="spectacle" data-spectacle aria-live="polite" hidden>
+  <div class="spectacle__rideau spectacle__rideau--g" aria-hidden="true"></div>
+  <div class="spectacle__rideau spectacle__rideau--d" aria-hidden="true"></div>
+  <div class="spectacle__contenu" data-spectacle-contenu></div>
+  <div class="spectacle__r3d" data-spectacle-3d></div>
+  <div class="spectacle__jetons" data-spectacle-jetons aria-hidden="true"></div>
+</div>
+<script src="js/demo.js" defer></script>
+</body>
+</html>

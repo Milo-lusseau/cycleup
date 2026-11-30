@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Connexion · Espace équipe Cycle'Up</title>
+  <link rel="icon" href="../img/logo-cycleup.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/donnees.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-admin="login">
+<main class="login">
+  <div class="carte">
+    <img src="../img/logo-cycleup.svg" alt="Cycle'Up" style="height:64px;width:auto;margin-bottom:12px">
+    <h1 style="font-size:2.4rem">Espace équipe</h1>
+    <p class="demo"><strong>Démo SAÉ :</strong> identifiant <code>equipe</code>, mot de passe <code>rosalie</code>.</p>
+    <p class="recap-erreurs" data-err tabindex="-1" hidden>Identifiant ou mot de passe incorrect.</p>
+    <form data-login novalidate>
+      <div class="champ"><label for="l-nom">Je suis</label><select id="l-nom"></select></div>
+      <div class="champ"><label for="l-id">Identifiant</label><input id="l-id" autocomplete="username"></div>
+      <div class="champ"><label for="l-mdp">Mot de passe</label><input id="l-mdp" type="password" autocomplete="current-password"></div>
+      <button class="bouton" type="submit">Se connecter</button>
+    </form>
+    <p class="petit" style="margin-top:18px"><a href="../index.html">← Retour au site public</a></p>
+  </div>
+</main>
+<script src="../js/demo.js" defer></script>
+</body>
+</html>

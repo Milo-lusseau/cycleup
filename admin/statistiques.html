@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Statistiques · Espace équipe Cycle'Up</title>
+  <link rel="icon" href="../img/logo-cycleup.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/donnees.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-admin="stats">
+<main>
+  <div class="adm-titre"><div><h1>Statistiques</h1><p data-resume></p></div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-csv-idees>Exporter les idées (CSV)</button><button class="btn" type="button" data-csv-votes>Exporter les votes (CSV)</button><button class="btn btn--jaune" type="button" data-imprimer>Imprimer le rapport pour les élus</button></div></div>
+  <div class="adm-grille-2">
+    <section class="bloc graphe" aria-labelledby="g1"><h2 id="g1">D'où viennent les contributions</h2><div data-g-origine></div><p class="petit">La Rosalie et le téléphone touchent les habitants qui ne viennent pas sur le site.</p></section>
+    <section class="bloc graphe" aria-labelledby="g2"><h2 id="g2">Mobilisation par commune</h2><div data-g-commune></div><p class="petit">Idées et soutiens cumulés.</p></section>
+    <section class="bloc" aria-labelledby="g3"><h2 id="g3">Les débats</h2><div data-g-questions></div></section>
+    <section class="bloc graphe" aria-labelledby="g4"><h2 id="g4">La tournée, étape par étape</h2><div data-g-etapes></div><p class="petit">Jetons recueillis à bord, et habitants annoncés pour les étapes à venir.</p></section>
+  </div>
+</main>
+<script src="../js/demo.js" defer></script>
+</body>
+</html>

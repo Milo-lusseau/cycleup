@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Où est la Rosalie ? · Cycle'Up</title>
+  <meta name="description" content="Suivez la Rosalie de Cycle'Up sur la route Tarbes → Bagnères, voyez ses prochains arrêts et ajoutez-les à votre agenda.">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/territoire.js" defer></script>
+  <script src="js/tournee.js" defer></script>
+</head>
+<body data-page="tournee">
+
+<main id="contenu">
+  <header class="conteneur entete-page">
+    <span class="tag">la tournée · balise GPS dans le fanion</span>
+    <h1>Où est la Rosalie ?</h1>
+    <p>Elle s'arrête une fois par semaine dans une commune du trajet. Montez à bord : un jeton, 10 secondes, et votre avis compte autant qu'en ligne.</p>
+    <p data-statut></p>
+  </header>
+
+  <section class="conteneur tournee-grille" aria-label="Carte et étapes">
+    <div>
+      <div class="territoire" data-territoire></div>
+      <div class="infos-tournee">
+        <div class="carte"><p class="petit" style="margin:0">PROCHAIN ARRÊT DANS</p><p class="decompte" data-decompte aria-live="off">—</p><p class="petit" data-lieu-prochain style="margin:0"></p></div>
+        <div class="carte"><p class="petit" style="margin:0">JETONS GLISSÉS À BORD</p><p class="decompte" style="color:var(--titre)" data-avis-bord>0</p><a class="petit" href="rosalie.html">Voir la Rosalie habillée</a></div>
+        <div class="carte"><p class="petit" style="margin:0">AU COMPTEUR</p><p class="decompte" style="color:var(--titre)" data-compteur>003 412</p><p class="petit" style="margin:0">km · 1 avis = 1 km</p></div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:2rem">Les étapes</h2>
+      <ol class="etapes" data-etapes aria-live="polite"></ol>
+      <p class="petit" style="margin-top:16px">Pas disponible ? Votez en ligne sur <a href="avis.html">la question du moment</a> ou appelez le mardi soir au <a href="tel:+33500402040">+33 5 00 40 20 40</a>.</p>
+    </div>
+  </section>
+</main>
+<script src="js/demo.js" defer></script>
+</body>
+</html>

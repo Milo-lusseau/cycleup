@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La carte des idées · Cycle'Up</title>
+  <meta name="description" content="La carte du trajet Tarbes → Bagnères avec les idées et les points noirs signalés par les habitants. Soutenez une idée ou proposez la vôtre.">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/territoire.js" defer></script>
+  <script src="js/carte.js" defer></script>
+</head>
+<body data-page="carte">
+
+<main id="contenu">
+  <header class="conteneur entete-page">
+    <span class="tag">la carte · 22 km de route</span>
+    <h1>La carte des idées</h1>
+    <p>Une rue sombre, un trottoir qui manque, une idée de navette ? Placez-la sur le trajet. Les idées les plus soutenues sont présentées aux élus chaque mois.</p>
+  </header>
+
+  <section class="conteneur carte-grille" aria-label="Carte et liste des idées">
+    <div style="position:relative">
+      <div class="filtres" role="group" aria-label="Filtrer les contributions">
+        <button class="filtre" type="button" data-filtre="tout" aria-pressed="true">Tout</button>
+        <button class="filtre" type="button" data-filtre="idee" aria-pressed="false"><span class="symbole symbole--idee" aria-hidden="true">+</span> Idées</button>
+        <button class="filtre" type="button" data-filtre="point-noir" aria-pressed="false"><span class="symbole symbole--point-noir" aria-hidden="true">!</span> Points noirs</button>
+        <button class="filtre" type="button" data-filtre="question" aria-pressed="false"><span class="symbole symbole--question" aria-hidden="true">?</span> Questions</button>
+      </div>
+      <div class="territoire" data-territoire></div>
+      <div class="bulle" data-bulle hidden></div>
+      <p class="petit" style="margin-top:12px"><strong>La carte est interactive :</strong> touchez un rond pour lire l'idée et la soutenir, ou <a href="#titre-proposer">placez la vôtre</a>. Plus un rond est grand, plus l'idée est soutenue. La liste à côté contient les mêmes informations, dans l'ordre.</p>
+    </div>
+
+    <div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px">
+        <h2 style="font-size:1.8rem;margin:0"><span data-nb>0</span> contributions</h2>
+        <div class="champ" style="margin:0">
+          <label for="tri">Trier par</label>
+          <select id="tri" data-tri>
+            <option value="soutiens">Les plus soutenues</option>
+            <option value="recent">Les plus récentes</option>
+          </select>
+        </div>
+      </div>
+      <ol class="liste-idees" data-liste aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-proposer">
+    <div class="conteneur carte-grille">
+      <div class="carte">
+        <h2 id="titre-proposer">Proposer ou signaler</h2>
+        <p>Tous les champs sont facultatifs sauf le type et le titre. Votre contribution est relue sous 48 h selon la <a href="charte-moderation.html">charte de modération</a>.</p>
+        <div class="recap-erreurs" data-recap tabindex="-1" hidden></div>
+        <form data-formulaire novalidate>
+          <fieldset class="choix">
+            <legend>Type de contribution (obligatoire)</legend>
+            <label><input type="radio" name="type" value="idee"> Une idée</label>
+            <label><input type="radio" name="type" value="point-noir"> Un point noir</label>
+            <label><input type="radio" name="type" value="question"> Une question</label>
+          </fieldset>
+          <div class="champ">
+            <label for="f-titre">Titre (obligatoire)</label>
+            <span class="aide" id="aide-titre">En une phrase, par exemple « Un abri vélo à la gare ».</span>
+            <input id="f-titre" maxlength="80" aria-describedby="aide-titre" autocomplete="off">
+            <span class="compteur-car" data-compte="f-titre">0 / 80</span>
+          </div>
+          <div class="champ">
+            <label for="f-desc">Détails</label>
+            <textarea id="f-desc" maxlength="500"></textarea>
+            <span class="compteur-car" data-compte="f-desc">0 / 500</span>
+          </div>
+          <div class="champ">
+            <label for="f-commune">Commune</label>
+            <select id="f-commune">
+              <option>Tarbes</option><option>Soues</option><option>Séméac</option><option>Montgaillard</option><option>Pouzac</option><option>Bagnères-de-Bigorre</option>
+            </select>
+          </div>
+          <p><button class="bouton bouton--secondaire" type="button" data-placer>📍 Placer sur la carte</button></p>
+          <p class="petit" data-pose-info aria-live="polite"></p>
+          <div class="champ">
+            <label for="f-email">E-mail pour être prévenu de la réponse (facultatif)</label>
+            <span class="aide">Supprimé après la réponse, jamais affiché.</span>
+            <input id="f-email" type="email" autocomplete="email">
+          </div>
+          <button class="bouton" type="submit">Envoyer ma contribution</button>
+        </form>
+      </div>
+      <div>
+      <aside class="carte" style="align-self:start">
+        <h2 style="font-size:1.6rem">Ce qui se passe ensuite</h2>
+        <ol style="padding-left:20px;display:grid;gap:10px">
+          <li><strong>Relecture sous 48 h</strong> par un membre de l'équipe.</li>
+          <li><strong>Publication sur la carte</strong> : les habitants peuvent la soutenir.</li>
+          <li><strong>Présentation aux élus</strong> chaque mois, puis suivi dans <a href="resultats.html">les résultats</a>.</li>
+        </ol>
+        <p class="petit">Pas d'ordinateur ? Dites-la à bord de la Rosalie ou au téléphone le mardi soir.</p>
+      </aside>
+      <div class="carte confirmation" data-merci tabindex="-1" hidden>
+        <p class="tag" style="background:var(--jaune);color:var(--encre)">Bien reçu</p>
+        <h2>Merci, c'est sur la route !</h2>
+        <p>Votre contribution sera relue par l'équipe sous 48 h, puis affichée sur la carte. Elle a déjà ajouté 1 km au compteur : <strong data-compteur>003 412</strong> km.</p>
+        <div class="hero__actions"><a class="bouton" href="avis.html">Voter sur la question du moment</a><a class="bouton bouton--secondaire" href="carnet.html">Voir mon carnet</a></div>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/demo.js" defer></script>
+</body>
+</html>

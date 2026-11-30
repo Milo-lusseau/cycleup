@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon carnet de route · Cycle'Up</title>
+  <meta name="description" content="Les tampons de votre participation à Cycle'Up et le badge Passager de la Rosalie.">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</head>
+<body data-page="carnet">
+
+<main id="contenu">
+  <header class="conteneur entete-page">
+    <span class="tag">votre participation · gardée sur cet appareil</span>
+    <h1>Mon carnet de route</h1>
+    <p>Chaque façon de participer vous donne un tampon. Avec 4 tampons, vous obtenez le badge « Passager de la Rosalie ». Rien n'est envoyé : le carnet reste dans votre navigateur.</p>
+  </header>
+  <section class="conteneur carte-grille" aria-label="Tampons">
+    <div>
+      <p style="font-size:1.2rem;font-weight:700" data-progression aria-live="polite"></p>
+      <ul class="tampons" style="list-style:none;padding:0" data-tampons></ul>
+    </div>
+    <div>
+      <div class="carte inventeur" data-inventeur>
+        <p class="inventeur__medaille" aria-hidden="true">🏅</p>
+        <p class="tag" data-inventeur-tag>badge bonus · verrouillé</p>
+        <h2 style="margin-top:12px">Inventeur</h2>
+        <p data-inventeur-texte>Proposez une idée sur la carte ou sur la Rosalie. Si l'équipe la retient, vous devenez Inventeur : le badge le plus rare de Cycle'Up.</p>
+        <div class="hero__actions" data-inventeur-actions></div>
+      </div>
+      <div class="carte" data-badge hidden style="margin-top:24px">
+        <p class="tag" style="background:var(--jaune);color:var(--encre)">Badge débloqué</p>
+        <h2 style="margin-top:12px">Passager de la Rosalie</h2>
+        <p>Montrez-le à bord lors d'une étape : l'équipe vous offre un jeton doré qui compte double.</p>
+        <button class="bouton" type="button" data-telecharger-badge>Télécharger mon badge</button>
+      </div>
+      <div class="carte" style="margin-top:24px">
+        <h2 style="font-size:1.6rem">Vos données</h2>
+        <p class="petit">Le carnet est stocké uniquement sur cet appareil. Vous pouvez l'effacer à tout moment.</p>
+        <button class="lien-bouton" type="button" data-reinit-carnet>Remettre mon carnet à zéro</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/demo.js" defer></script>
+</body>
+</html>

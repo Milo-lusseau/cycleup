@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Débats · Espace équipe Cycle'Up</title>
+  <link rel="icon" href="../img/logo-cycleup.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/donnees.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-admin="debats">
+<main>
+  <div class="adm-titre"><div><h1>Débats</h1><p>Une seule question en ligne à la fois. Elle s'affiche sur le site, sur l'ardoise et sur la tablette de bord.</p></div></div>
+  <p class="alerte-charte" data-confirm role="alert" hidden></p>
+  <section class="bloc" aria-labelledby="t-liste" style="overflow-x:auto">
+    <h2 id="t-liste">Les questions</h2>
+    <table class="tableau"><thead><tr><th>État</th><th>Question</th><th>Fin</th><th>Avis</th><th>Actions</th></tr></thead><tbody data-questions></tbody></table>
+  </section>
+  <div class="adm-grille" style="margin-top:24px">
+    <form class="bloc" data-nouvelle novalidate>
+      <h2>Nouvelle question</h2>
+      <div class="champ"><label for="n-texte">Question fermée, réponse oui / non</label><input id="n-texte" maxlength="70"><span class="compteur-car" data-nb-car></span></div>
+      <div class="champ"><label for="n-fin">Date de fin</label><input id="n-fin" type="date"></div>
+      <button class="btn btn--ok" type="submit">Créer le brouillon</button>
+    </form>
+    <div class="bloc" aria-hidden="true" style="background:#24302A;border:10px solid #8A6A3A;color:#F3EDE0">
+      <p style="font:700 .8rem var(--f-chiffre);color:var(--jaune);margin:0 0 8px">APERÇU DE L'ARDOISE</p>
+      <p data-apercu style="font:400 2rem/1.1 var(--f-titre);margin:0"></p>
+    </div>
+  </div>
+  <section class="ardoise-impression" aria-hidden="true"><div><p style="font:700 1.4rem var(--f-chiffre);color:#F2B705">LA QUESTION DU JOUR</p><h1 data-ardoise-texte></h1><p style="font-size:1.6rem">Un jeton dans le panier · ou sur cycleup.fr</p></div></section>
+</main>
+<script src="../js/demo.js" defer></script>
+</body>
+</html>

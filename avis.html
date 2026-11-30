@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le débat : éclairer les trajets à pied jusqu'à 23 h ? · Cycle'Up</title>
+  <meta name="description" content="Donnez votre avis sur la question du moment en un clic, sans compte : faut-il éclairer les trajets à pied jusqu'à 23 h ?">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/avis.js" defer></script>
+</head>
+<body data-page="avis">
+
+<main id="contenu">
+  <section class="debat">
+    <div class="conteneur debat__grille">
+
+      <div>
+        <span class="tag">km 16 · le débat en cours</span>
+        <p class="surtitre">La question du moment</p>
+        <h1 data-question>Faut-il éclairer les trajets à pied jusqu'à 23 h ?</h1>
+        <p class="petit" data-fin></p>
+        <p class="hero__intro">Choisissez un jeton : 10 secondes, sans compte. Anonyme : ni nom, ni e-mail, ni rappel.</p>
+
+        <fieldset class="jetons">
+          <legend>Votre avis</legend>
+          <div class="jetons__liste">
+            <button class="jeton jeton--accord" type="button" data-avis="accord" aria-pressed="false">
+              <span class="jeton__rond" aria-hidden="true">✓</span> D'accord
+            </button>
+            <button class="jeton jeton--hesite" type="button" data-avis="hesite" aria-pressed="false">
+              <span class="jeton__rond" aria-hidden="true">?</span> J'hésite
+            </button>
+            <button class="jeton jeton--contre" type="button" data-avis="contre" aria-pressed="false">
+              <span class="jeton__rond" aria-hidden="true">✕</span> Pas d'accord
+            </button>
+          </div>
+        </fieldset>
+
+        <div class="resultats" aria-live="polite">
+          <p class="resultats__titre">Où en est le débat · <span data-total>1 264</span> avis</p>
+          <div class="resultats__barre" role="img" aria-label="Répartition des avis, détaillée juste en dessous">
+            <span class="accord" style="width:52%"></span><span class="hesite" style="width:27%"></span><span class="contre" style="width:21%"></span>
+          </div>
+          <p class="resultats__detail" data-detail>52 % d'accord · 27 % hésitent · 21 % pas d'accord</p>
+          <div class="balance" data-balance>
+            <div class="balance__tete">
+              <p class="balance__titre">Comment on compte ?</p>
+              <div class="filtres balance__mode" role="group" aria-label="Mode de calcul">
+                <button class="filtre" type="button" data-calcul="egal" aria-pressed="true">À poids égal</button>
+                <button class="filtre" type="button" data-calcul="brut" aria-pressed="false">Tous les avis</button>
+              </div>
+            </div>
+            <svg class="balance__dessin" viewBox="0 0 360 150" aria-hidden="true" data-balance-svg></svg>
+            <ul class="balance__canaux" data-canaux></ul>
+            <p class="note" data-balance-explication></p>
+          </div>
+        </div>
+
+        <div class="confirmation" tabindex="-1" hidden>
+          <p class="tag" style="background:var(--jaune);color:var(--encre)">Avis enregistré</p>
+          <h2>Vous êtes à bord !</h2>
+          <p>Votre jeton « <strong data-mon-avis></strong> » est dans le panier de la Rosalie. Il vient d'ajouter 1 km au compteur : <strong data-compteur>003 413</strong> km parcourus ensemble.</p>
+          <div class="hero__actions">
+            <a class="bouton" href="carte.html">Proposer une idée</a>
+            <a class="bouton bouton--secondaire" href="resultats.html">Voir ce qui a changé</a>
+          </div>
+          <p style="margin-top:16px"><button class="lien-bouton" type="button" data-changer>Changer mon avis</button> : il suffit de choisir un autre jeton.</p>
+        </div>
+      </div>
+
+      <aside class="carte apres" aria-labelledby="titre-apres">
+        <h2 id="titre-apres" style="font-size:2rem">Et après votre vote ?</h2>
+        <ol>
+          <li><span class="numero">1</span><span><strong>Votre jeton fait avancer la Rosalie</strong><br>d'1 km sur la route.</span></li>
+          <li><span class="numero">2</span><span><strong>Les résultats s'affichent</strong><br>en direct, juste à côté.</span></li>
+          <li><span class="numero">3</span><span><strong>Ils sont présentés aux élus</strong><br>et suivis dans « Les résultats ».</span></li>
+        </ol>
+        <svg width="220" height="141" viewBox="0 0 280 180" aria-hidden="true">
+          <rect x="18" y="8" width="244" height="22" rx="4" fill="#F3EDE0" stroke="#17201B" stroke-width="4"/>
+          <g fill="#F2C51C"><rect x="30" y="10" width="20" height="18"/><rect x="70" y="10" width="20" height="18"/><rect x="110" y="10" width="20" height="18"/><rect x="150" y="10" width="20" height="18"/><rect x="190" y="10" width="20" height="18"/><rect x="230" y="10" width="20" height="18"/></g>
+          <g stroke="#7C1E14" stroke-width="5"><line x1="40" y1="30" x2="40" y2="110"/><line x1="240" y1="30" x2="240" y2="110"/></g>
+          <circle cx="90" cy="80" r="12" fill="#5E8A72" stroke="#17201B" stroke-width="3"/><circle cx="140" cy="80" r="12" fill="#F2B705" stroke="#17201B" stroke-width="3"/><circle cx="190" cy="80" r="12" fill="#9DB8C9" stroke="#17201B" stroke-width="3"/>
+          <path d="M24 104 H256 a10 10 0 0 1 10 10 v12 H14 v-12 a10 10 0 0 1 10 -10z" fill="#7C1E14" stroke="#17201B" stroke-width="4"/>
+          <circle cx="70" cy="146" r="28" fill="#F3EDE0" stroke="#17201B" stroke-width="5"/><circle cx="210" cy="146" r="28" fill="#F3EDE0" stroke="#17201B" stroke-width="5"/>
+        </svg>
+      </aside>
+
+    </div>
+  </section>
+  <section class="section" style="padding-top:0" aria-labelledby="titre-anciennes">
+    <div class="conteneur">
+      <h2 id="titre-anciennes">Les questions précédentes</h2>
+      <div class="grille-3" data-anciennes></div>
+    </div>
+  </section>
+</main>
+<script src="js/demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Paramètres · Espace équipe Cycle'Up</title>
+  <link rel="icon" href="../img/logo-cycleup.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/donnees.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-admin="parametres">
+<main>
+  <div class="adm-titre"><div><h1>Paramètres</h1><p>L'équipe, les options du site et les sauvegardes.</p></div></div>
+  <section class="bloc devoilement-bloc" aria-labelledby="p0" style="margin-bottom:24px">
+    <div>
+      <h2 id="p0">Le dévoilement de la Rosalie</h2>
+      <p>Tant que le drap est en place, les visiteurs voient la Rosalie couverte et peuvent le soulever eux-mêmes. Activez le dévoilement pendant le pitch : sur tous les onglets ouverts, le drap s'envole et le rendu 3D apparaît.</p>
+      <p class="petit" data-etat-rendu></p>
+    </div>
+    <div class="interrupteur"><span id="o0"><strong>Rosalie dévoilée pour tout le monde</strong></span><button type="button" role="switch" data-param="devoile" aria-labelledby="o0"></button></div>
+  </section>
+  <div class="adm-grille-2">
+    <section class="bloc" aria-labelledby="p1"><h2 id="p1">L'équipe</h2>
+      <table class="tableau"><tbody data-equipe></tbody></table>
+      <form class="ligne-form" data-ajout-membre novalidate style="margin-top:14px"><label>Prénom<input id="m-nom"></label><label>Rôle<select id="m-role"><option>Modérateur</option><option>Animateur Rosalie</option><option>Développeur</option><option>Lecture seule</option></select></label><button class="btn btn--ok" type="submit">Ajouter</button></form>
+    </section>
+    <section class="bloc" aria-labelledby="p2" style="display:grid;gap:16px"><h2 id="p2">Options du site</h2>
+      <div class="interrupteur"><span id="o1"><strong>Version espagnole</strong><br><span class="petit">Côté espagnol de la Rosalie et traductions.</span></span><button type="button" role="switch" data-param="espagnol" aria-labelledby="o1"></button></div>
+      <div class="interrupteur"><span id="o2"><strong>Thème sombre proposé</strong></span><button type="button" role="switch" data-param="sombre" aria-labelledby="o2"></button></div>
+      <div class="interrupteur"><span id="o3"><strong>Votes anonymes</strong><br><span class="petit">Aucun identifiant n'est demandé pour voter.</span></span><button type="button" role="switch" data-param="votesAnonymes" aria-labelledby="o3"></button></div>
+      <div class="interrupteur"><span id="o4"><strong>Effacer les e-mails après réponse</strong></span><button type="button" role="switch" data-param="suppressionEmails" aria-labelledby="o4"></button></div>
+    </section>
+    <section class="bloc" aria-labelledby="p3" style="display:grid;gap:12px"><h2 id="p3">Sauvegardes</h2>
+      <p class="petit" data-taille></p>
+      <button class="btn" type="button" data-exporter>Télécharger une sauvegarde (JSON)</button>
+      <label class="btn" for="p-import" style="width:max-content">Restaurer une sauvegarde…</label>
+      <input id="p-import" type="file" accept="application/json,.json" class="visuellement-cache">
+      <button class="btn btn--non" type="button" data-reinit>Remettre les données de démonstration</button>
+    </section>
+  </div>
+</main>
+<script src="../js/demo.js" defer></script>
+</body>
+</html>

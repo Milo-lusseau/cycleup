@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tableau de bord · Espace équipe Cycle'Up</title>
+  <link rel="icon" href="../img/logo-cycleup.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/donnees.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body data-admin="tableau">
+<main>
+  <div class="adm-titre"><div><h1 data-bonjour>Bonjour</h1><p>Ce qui se passe sur le site et sur la route, en un coup d'œil.</p></div><a class="btn btn--jaune" href="a-bord.html">● Mode tablette à bord</a></div>
+  <div class="tuiles" data-tuiles aria-live="polite"></div>
+  <section class="bloc devoilement-bloc" aria-labelledby="t-salle" style="margin-bottom:28px">
+    <div>
+      <h2 id="t-salle">Faire voter la salle</h2>
+      <p data-reseau></p>
+    </div>
+    <a class="btn btn--jaune" href="../direct.html" target="_blank" rel="noopener">Ouvrir l'écran de projection ↗</a>
+  </section>
+  <div class="adm-grille">
+    <section class="bloc" aria-labelledby="t-taches"><h2 id="t-taches">À faire maintenant</h2><ul class="file" data-taches></ul></section>
+    <div style="display:grid;gap:24px">
+      <section class="bloc" aria-labelledby="t-q"><h2 id="t-q">Le débat en direct</h2><div data-question></div><a class="btn" href="debats.html">Gérer les débats</a></section>
+      <section class="bloc" aria-labelledby="t-j"><h2 id="t-j">Journal de l'équipe</h2><ul class="journal-l" data-journal></ul></section>
+    </div>
+  </div>
+</main>
+<script src="../js/demo.js" defer></script>
+</body>
+</html>

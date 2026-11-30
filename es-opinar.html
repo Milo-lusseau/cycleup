@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El debate · Cycle'Up</title>
+  <meta name="description" content="Dé su opinión sobre la pregunta del momento con un clic, sin cuenta.">
+  <link rel="icon" href="img/logo-cycleup.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/donnees.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/avis.js" defer></script>
+</head>
+<body data-page="es-avis">
+
+<main id="contenu">
+  <section class="debat">
+    <div class="conteneur debat__grille">
+
+      <div>
+        <span class="tag">km 16 · el debate en curso</span>
+        <p class="surtitre">La pregunta del momento</p>
+        <h1 data-question>¿Hay que iluminar los trayectos a pie hasta las 23 h?</h1>
+        <p class="petit" data-fin></p>
+        <p class="hero__intro">Elija una ficha: 10 segundos, sin cuenta. Anónimo: ni nombre, ni correo, ni llamadas.</p>
+
+        <fieldset class="jetons">
+          <legend>Su opinión</legend>
+          <div class="jetons__liste">
+            <button class="jeton jeton--accord" type="button" data-avis="accord" aria-pressed="false">
+              <span class="jeton__rond" aria-hidden="true">✓</span> A favor
+            </button>
+            <button class="jeton jeton--hesite" type="button" data-avis="hesite" aria-pressed="false">
+              <span class="jeton__rond" aria-hidden="true">?</span> Dudo
+            </button>
+            <button class="jeton jeton--contre" type="button" data-avis="contre" aria-pressed="false">
+              <span class="jeton__rond" aria-hidden="true">✕</span> En contra
+            </button>
+          </div>
+        </fieldset>
+
+        <div class="resultats" aria-live="polite">
+          <p class="resultats__titre">Cómo va el debate · <span data-total>1 264</span> opiniones</p>
+          <div class="resultats__barre" role="img" aria-label="Reparto de las opiniones, detallado justo debajo">
+            <span class="accord" style="width:52%"></span><span class="hesite" style="width:27%"></span><span class="contre" style="width:21%"></span>
+          </div>
+          <p class="resultats__detail" data-detail>52 % a favor · 27 % dudan · 21 % en contra</p>
+          <div class="balance" data-balance>
+            <div class="balance__tete">
+              <p class="balance__titre">¿Cómo se cuenta?</p>
+              <div class="filtres balance__mode" role="group" aria-label="Modo de cálculo">
+                <button class="filtre" type="button" data-calcul="egal" aria-pressed="true">A peso igual</button>
+                <button class="filtre" type="button" data-calcul="brut" aria-pressed="false">Todas las opiniones</button>
+              </div>
+            </div>
+            <svg class="balance__dessin" viewBox="0 0 360 150" aria-hidden="true" data-balance-svg></svg>
+            <ul class="balance__canaux" data-canaux></ul>
+            <p class="note" data-balance-explication></p>
+          </div>
+        </div>
+
+        <div class="confirmation" tabindex="-1" hidden>
+          <p class="tag" style="background:var(--jaune);color:var(--encre)">Opinión registrada</p>
+          <h2>¡Ya está a bordo!</h2>
+          <p>Su ficha « <strong data-mon-avis></strong> » está en la cesta de la Rosalie. Acaba de sumar 1 km al contador: <strong data-compteur>003 413</strong> km recorridos juntos.</p>
+          <div class="hero__actions">
+            <a class="bouton" href="es-rosalie.html">Ver la Rosalie en 3D</a>
+            <a class="bouton bouton--secondaire" href="es.html">Volver al inicio</a>
+          </div>
+          <p style="margin-top:16px"><button class="lien-bouton" type="button" data-changer>Cambiar mi opinión</button>: basta con elegir otra ficha.</p>
+        </div>
+      </div>
+
+      <aside class="carte apres" aria-labelledby="titre-apres">
+        <h2 id="titre-apres" style="font-size:2rem">¿Y después de votar?</h2>
+        <ol>
+          <li><span class="numero">1</span><span><strong>Su ficha hace avanzar la Rosalie</strong><br>1 km en la carretera.</span></li>
+          <li><span class="numero">2</span><span><strong>Los resultados aparecen</strong><br>en directo, aquí al lado.</span></li>
+          <li><span class="numero">3</span><span><strong>Se presentan a los cargos electos</strong><br>de ambos lados de la frontera.</span></li>
+        </ol>
+        <svg width="220" height="141" viewBox="0 0 280 180" aria-hidden="true">
+          <rect x="18" y="8" width="244" height="22" rx="4" fill="#F3EDE0" stroke="#17201B" stroke-width="4"/>
+          <g fill="#F2C51C"><rect x="30" y="10" width="20" height="18"/><rect x="70" y="10" width="20" height="18"/><rect x="110" y="10" width="20" height="18"/><rect x="150" y="10" width="20" height="18"/><rect x="190" y="10" width="20" height="18"/><rect x="230" y="10" width="20" height="18"/></g>
+          <g stroke="#7C1E14" stroke-width="5"><line x1="40" y1="30" x2="40" y2="110"/><line x1="240" y1="30" x2="240" y2="110"/></g>
+          <circle cx="90" cy="80" r="12" fill="#5E8A72" stroke="#17201B" stroke-width="3"/><circle cx="140" cy="80" r="12" fill="#F2B705" stroke="#17201B" stroke-width="3"/><circle cx="190" cy="80" r="12" fill="#9DB8C9" stroke="#17201B" stroke-width="3"/>
+          <path d="M24 104 H256 a10 10 0 0 1 10 10 v12 H14 v-12 a10 10 0 0 1 10 -10z" fill="#7C1E14" stroke="#17201B" stroke-width="4"/>
+          <circle cx="70" cy="146" r="28" fill="#F3EDE0" stroke="#17201B" stroke-width="5"/><circle cx="210" cy="146" r="28" fill="#F3EDE0" stroke="#17201B" stroke-width="5"/>
+        </svg>
+      </aside>
+
+    </div>
+  </section>
+  <section class="section" style="padding-top:0" aria-labelledby="titre-anciennes">
+    <div class="conteneur">
+      <h2 id="titre-anciennes">Las preguntas anteriores</h2>
+      <div class="grille-3" data-anciennes></div>
+    </div>
+  </section>
+</main>
+<script src="js/demo.js" defer></script>
+</body>
+</html>
